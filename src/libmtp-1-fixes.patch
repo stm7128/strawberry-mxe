@@ -1,3 +1,16 @@
+diff --git a/src/libusb1-glue.c b/src/libusb1-glue.c
+index 334385f..dd600c0 100644
+--- a/src/libusb1-glue.c
++++ b/src/libusb1-glue.c
+@@ -1747,7 +1747,7 @@ ptp_usb_event_wait (PTPParams* params, PTPContainer* event) {
+ 	return ptp_usb_event (params, event, PTP_EVENT_CHECK);
+ }
+ 
+-static void
++static void LIBUSB_CALL
+ ptp_usb_event_cb (struct libusb_transfer *t) {
+ 	struct ptp_event_cb_data *data = t->user_data;
+ 	PTPParams *params = data->params;
 diff --git a/src/ptp.h b/src/ptp.h
 index 992537c..c491178 100644
 --- a/src/ptp.h
